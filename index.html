@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vihar modugula</title>
+  <meta name="description" content="founder @ trivo. perth, western australia. most active on tiktok, dms open.">
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://bio.vihar.cc/">
+  <!-- link previews (TikTok, iMessage, Discord): image must be a full URL -->
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://bio.vihar.cc/">
+  <meta property="og:site_name" content="vihar modugula">
+  <meta property="og:title" content="vihar modugula">
+  <meta property="og:description" content="founder @ trivo. perth, western australia. most active on tiktok, dms open.">
+  <meta property="og:image" content="https://bio.vihar.cc/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="vihar modugula: founder @ trivo, perth, western australia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bio.vihar.cc/og.jpg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- fonts are self-hosted (latin subset) so text never flashes in a fallback font on slow mobile data -->
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-500.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: Inter;
+      font-weight: 400 500;
+      font-display: swap;
+      src: url("fonts/inter.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: Fraunces;
+      font-weight: 500;
+      font-display: swap;
+      src: url("fonts/fraunces-500.woff2") format("woff2");
+    }
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --text: #1c1a17;
+      --muted: #6b645b;
+      --line: #e6e0d6;
+      --accent: #b5532c;
+      --trivo: #3a7d44;
+      --trivo-bg: #e5f0e3;
+      --trivo-text: #2f6a38;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1d1a17;
+        --text: #f2ede6;
+        --muted: #9a9086;
+        --line: #2d2924;
+        --accent: #e07a4f;
+        --trivo: #89c889;
+        --trivo-bg: #223024;
+        --trivo-text: #9ad29a;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 15px/1.5 Inter, system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: 100%; max-width: 420px; text-align: center; }
+    .banner {
+      height: 170px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: #c9773f;
+      animation: fade .8s ease both;
+    }
+    /* banner image */
+    .banner::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url("banner.jpg") center / cover no-repeat;
+    }
+    /* film grain */
+    .banner::after {
+      content: "";
+      position: absolute; inset: 0;
+      opacity: .22;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .avatar {
+      width: 112px; height: 112px;
+      flex-shrink: 0;
+      position: relative;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 30% 35%;
+      border: 4px solid var(--bg);
+      animation: pop .7s cubic-bezier(.34,1.56,.64,1) both;
+      transition: transform .3s ease;
+    }
+    .avatar:hover { transform: scale(1.06) rotate(-3deg); }
+    @keyframes pop { from { opacity: 0; transform: scale(.6); } }
+    .nowrap { white-space: nowrap; }
+    .tick {
+      width: 22px; height: 22px;
+      margin-left: 6px;
+      vertical-align: -2px;
+      color: #3b82f6;
+    }
+    .head {
+      display: flex; align-items: flex-end; gap: 14px;
+      padding-left: 16px;
+      text-align: left;
+    }
+    /* overlap the banner with the photo only, so a wrapped name never slides under it */
+    .head .avatar { margin-top: -56px; }
+    @media (max-width: 420px) {
+      .head { gap: 12px; padding-left: 12px; }
+      h1 { font-size: 23px; }
+      .tick { width: 19px; height: 19px; margin-left: 4px; }
+    }
+    h1 {
+      font: 500 28px/1.2 Fraunces, Georgia, serif;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      animation: rise .6s .05s ease both;
+    }
+    .bio {
+      color: var(--muted);
+      margin-top: 6px;
+      animation: rise .6s .1s ease both;
+    }
+    .loc {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .loc svg { width: 14px; height: 14px; }
+    /* location chip row */
+    .bio {
+      margin-top: 14px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 0 4px;
+    }
+    .links { margin-top: 32px; text-align: left; }
+    .links h2 { animation: rise .6s .12s ease both; }
+    ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+    li { animation: rise .6s ease both; }
+    li:nth-child(1) { animation-delay: .15s; }
+    li:nth-child(2) { animation-delay: .2s; }
+    li:nth-child(3) { animation-delay: .25s; }
+    li:nth-child(4) { animation-delay: .3s; }
+    li:nth-child(5) { animation-delay: .35s; }
+    .link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    /* light sweep on hover */
+    .link::before {
+      content: "";
+      position: absolute; top: 0; bottom: 0; left: -60%;
+      width: 50%;
+      background: linear-gradient(100deg, transparent, rgba(224, 122, 79, .14), transparent);
+      transform: skewX(-20deg);
+      transition: left .6s ease;
+      pointer-events: none;
+    }
+    .link:hover::before { left: 120%; }
+    .link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px -10px rgba(181, 83, 44, .45);
+    }
+    .link:active { transform: translateY(0) scale(.98); }
+    .link svg { transition: transform .3s cubic-bezier(.34,1.56,.64,1), color .2s; }
+    .link:hover svg { transform: scale(1.2) rotate(-8deg); color: var(--accent); }
+    .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .link svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .link span { flex: 1; text-align: center; margin-right: 32px; }
+    .about {
+      margin-top: 14px;
+      padding: 0 4px;
+      text-align: left;
+      color: var(--muted);
+      animation: rise .6s .08s ease both;
+    }
+    .certs { margin-top: 36px; text-align: left; animation: rise .6s .4s ease both; }
+    .links h2, .certs h2 {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 10px 4px;
+    }
+    .cert {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .cert:hover { border-color: var(--muted); transform: translateY(-2px); }
+    .cert:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cert img {
+      width: 84px; height: auto;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+    .cert + .cert { margin-top: 10px; }
+    /* stacked thumbnails */
+    .cert-stack {
+      position: relative;
+      width: 84px; height: 62px;
+      flex-shrink: 0;
+    }
+    .cert .cert-stack img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 6px -2px rgba(0, 0, 0, .35);
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    }
+    .cert-stack img:nth-child(1) { transform: rotate(-8deg) translate(-4px, 1px); }
+    .cert-stack img:nth-child(2) { transform: rotate(5deg) translate(3px, -1px); }
+    .cert:hover .cert-stack img:nth-child(1) { transform: rotate(-14deg) translate(-9px, 2px); }
+    .cert:hover .cert-stack img:nth-child(2) { transform: rotate(10deg) translate(8px, -2px); }
+    .cert:hover .cert-stack img:nth-child(3) { transform: translateY(-2px); }
+    .cert-text { flex: 1; display: flex; flex-direction: column; gap: 1px; font-size: 13px; color: var(--muted); }
+    .cert-text strong { font-size: 15px; font-weight: 500; color: var(--text); }
+    .cert-meta { font-size: 12px; }
+    .cert-arrow { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; transition: transform .2s ease; }
+    .cert:hover .cert-arrow { transform: translate(2px, -2px); }
+    .lightbox {
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, calc(.7 * var(--bg-fade, 1)));
+      backdrop-filter: blur(6px);
+      animation: fade .2s ease both;
+      z-index: 10;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox.closing { animation: fade-out .22s ease forwards; }
+    .lightbox.closing .lightbox-box { animation: shrink-out .22s ease forwards; }
+    @keyframes fade-out { to { opacity: 0; } }
+    @keyframes shrink-out { to { opacity: 0; transform: scale(.85) translateY(12px); } }
+    .lightbox-box {
+      position: relative;
+      width: 100%; max-width: 760px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      animation: pop .35s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      touch-action: none;
+    }
+    .lb-img {
+      width: 100%; height: auto;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6);
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform;
+    }
+    .lb-peek {
+      position: absolute; left: 0; top: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      pointer-events: none;
+      user-select: none;
+      visibility: hidden;
+      will-change: transform;
+    }
+    .lb-img.from-right { animation: slide-from-right .3s ease both; }
+    .lb-img.from-left { animation: slide-from-left .3s ease both; }
+    @keyframes slide-from-right { from { opacity: 0; transform: translateX(40px); } }
+    @keyframes slide-from-left { from { opacity: 0; transform: translateX(-40px); } }
+    .lb-nav {
+      position: absolute; top: 50%;
+      width: 40px; height: 40px;
+      margin-top: -20px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .5);
+      transition: transform .2s ease;
+      z-index: 1;
+    }
+    .lb-nav:hover { transform: scale(1.08); }
+    .lb-nav:active { transform: scale(.95); }
+    .lb-nav svg { width: 20px; height: 20px; }
+    .lb-prev { left: -20px; }
+    .lb-next { right: -20px; }
+    .lb-nav[hidden] { display: none; }
+    .lb-bar {
+      width: 100%;
+      display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+      gap: 10px 12px;
+      padding: 0 2px;
+    }
+    #lb-title { font-weight: 500; color: #fff; text-align: left; }
+    .lb-count { justify-self: end; font-size: 13px; color: rgba(255, 255, 255, .6); font-variant-numeric: tabular-nums; }
+    .lb-count:empty { display: none; }
+    .lb-bar .lightbox-open { grid-column: 1 / -1; justify-self: start; margin-top: 2px; }
+    /* title + counter slide/fade in the swipe direction when the cert changes */
+    .lb-swap { animation: text-in .32s cubic-bezier(.2, .8, .3, 1) both; }
+    @keyframes text-in { from { opacity: 0; transform: translateX(calc(var(--d, 1) * 14px)); } }
+    #lb-title, .lb-count { display: inline-block; }
+    .lightbox-close {
+      position: absolute; top: -12px; right: -12px;
+      z-index: 3;
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .lightbox-close svg { width: 16px; height: 16px; }
+    .lightbox-open {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px; font-weight: 500;
+      text-decoration: none;
+      transition: border-color .2s ease;
+    }
+    .lightbox-open:hover { border-color: var(--muted); }
+    .lightbox-open svg { width: 14px; height: 14px; transition: transform .2s ease; }
+    .lightbox-open:hover svg { transform: translate(2px, -2px); }
+    @media (max-width: 500px) {
+      .lightbox-close { top: -44px; right: 0; }
+      .lb-prev { left: 6px; }
+      .lb-next { right: 6px; }
+      .lb-nav { width: 34px; height: 34px; margin-top: -17px; }
+    }
+    .gotcha {
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, .55);
+      backdrop-filter: blur(6px);
+      animation: fade .2s ease both;
+      z-index: 10;
+    }
+    .gotcha[hidden] { display: none; }
+    .gotcha.closing { animation: fade-out .22s ease forwards; }
+    .gotcha.closing .gotcha-box { animation: shrink-out .22s ease forwards; }
+    .gotcha-box {
+      width: 100%; max-width: 320px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 20px 20px;
+      animation: pop .35s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .gotcha-box p { font: 500 20px/1.35 Fraunces, Georgia, serif; }
+    .gotcha-btns { display: flex; gap: 8px; margin-top: 24px; }
+    .gotcha-btns button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      font: 500 14px Inter, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .gotcha-btns button:hover { border-color: var(--muted); }
+    .gotcha-btns .primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .gotcha-btns .primary:hover { opacity: .85; }
+    /* banner share button */
+    .top { position: relative; }
+    .share {
+      position: absolute; top: 12px; right: 12px;
+      z-index: 1;
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(20, 18, 16, .45);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      cursor: pointer;
+      animation: fade .8s .3s ease both;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .share:hover { transform: scale(1.08); background: rgba(20, 18, 16, .65); }
+    .share:active { transform: scale(.95); }
+    .share svg { width: 18px; height: 18px; }
+
+    /* trivo feature card */
+    .feature {
+      margin-top: 18px;
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      text-align: left;
+      animation: rise .6s .12s ease both;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .feature:hover { border-color: var(--trivo); transform: translateY(-2px); }
+    .feature-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: var(--trivo-bg);
+    }
+    .feature-icon svg { width: 26px; height: 26px; }
+    .feature-icon .mark { fill: var(--trivo); }
+    .feature-icon .cut { stroke: var(--trivo-bg); }
+    .feature-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .feature-top { display: flex; align-items: baseline; gap: 8px; }
+    .feature-top strong { font: 500 18px/1.2 Fraunces, Georgia, serif; color: var(--text); }
+    .feature-tag {
+      font-size: 11px; font-weight: 500;
+      padding: 1px 7px;
+      border-radius: 6px;
+      color: var(--trivo-text);
+      background: var(--trivo-bg);
+    }
+    .feature-text > span { font-size: 13px; color: var(--muted); }
+    .feature .cert-arrow { color: var(--muted); }
+    .feature:hover .cert-arrow { transform: translate(2px, -2px); color: var(--trivo-text); }
+
+    /* email copy button looks like the other links */
+    button.link { width: 100%; font: inherit; font-weight: 500; cursor: pointer; }
+    .link .copied { color: var(--accent); }
+
+    /* toast for copy / share feedback */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px;
+      z-index: 20;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 14px; font-weight: 500;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5);
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s cubic-bezier(.2, .8, .3, 1);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* one consistent keyboard focus ring everywhere */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lightbox :focus-visible, .share:focus-visible { outline-color: #fff; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    body.locked { overflow: hidden; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes fade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <div class="banner" aria-hidden="true"></div>
+      <button type="button" class="share" aria-label="Share this page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+    </div>
+    <div class="head">
+      <img class="avatar" src="me.jpg" alt="photo of vihar modugula" width="112" height="112">
+      <h1>vihar <span class="nowrap">modugula<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></span></h1>
+    </div>
+    <p class="about">hi. im active on tiktok, dms are open. i also really like computers</p>
+    <div class="bio">
+      <span class="loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        perth, western australia
+      </span>
+    </div>
+
+    <a class="feature" href="https://trivo.vihar.cc" target="_blank" rel="noopener">
+      <span class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path class="mark" d="M20 6 H80 a10 10 0 0 1 10 10 V94 L50 76 L10 94 V16 a10 10 0 0 1 10 -10 Z"/><path class="cut" d="M50 50 m0 -4 a4 4 0 0 1 4 4 a8 8 0 0 1 -8 8 a12 12 0 0 1 -12 -12 a16 16 0 0 1 16 -16 a20 20 0 0 1 20 20 a24 24 0 0 1 -24 24" fill="none" stroke-width="10" stroke-linecap="round" transform="translate(13 3) scale(.74)"/></svg>
+      </span>
+      <span class="feature-text">
+        <span class="feature-top"><strong>trivo</strong><span class="feature-tag">founder</span></span>
+        <span>turn what you read into what you remember</span>
+      </span>
+      <svg class="cert-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+
+    <section class="links">
+    <h2>links</h2>
+    <ul>
+      <li>
+        <a class="link" href="https://www.tiktok.com/@im_vihar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .53.04.77.11V9.68a5.73 5.73 0 0 0-.77-.05A5.68 5.68 0 0 0 4.18 15.3 5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          <span>TikTok</span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://www.youtube.com/@viharmodugula" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>
+          <span>YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://github.com/im-vihar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>GitHub</span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="#" id="of" role="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 4.003h-4.015c-3.45 0-5.3.197-6.748 1.957a7.996 7.996 0 1 0 2.103 9.211c3.182-.231 5.39-2.134 6.085-5.173 0 0-2.399.585-4.43 0 4.018-.777 6.333-3.037 7.005-5.995zM5.61 11.999A2.391 2.391 0 0 1 9.28 9.970a2.966 2.966 0 0 1 2.998-2.528h.008c-.92 1.778-1.407 3.352-1.998 5.263A2.392 2.392 0 0 1 5.61 12Zm2.386-7.996a7.996 7.996 0 1 0 7.996 7.996 7.996 7.996 0 0 0-7.996-7.996Zm0 10.394A2.399 2.399 0 1 1 10.395 12a2.396 2.396 0 0 1-2.399 2.398Z"/></svg>
+          <span>OnlyFans</span>
+        </a>
+      </li>
+      <li>
+        <button type="button" class="link" id="email" data-email="me@vihar.cc" aria-label="Copy email address me@vihar.cc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>Email</span>
+        </button>
+      </li>
+    </ul>
+    </section>
+
+    <section class="certs">
+      <h2>certifications</h2>
+      <a class="cert" data-gallery="cs50" aria-haspopup="dialog" href="https://cs50.harvard.edu/certificates/a31e207f-d833-40ad-8c29-20985b314d19" target="_blank" rel="noopener">
+        <img src="cs50x-thumb.jpg" alt="CS50x certificate" width="220" height="170" loading="lazy">
+        <span class="cert-text">
+          <strong>CS50x</strong>
+          <span>Introduction to Computer Science</span>
+          <span class="cert-meta">Harvard University · 6 month course · 2026</span>
+        </span>
+        <svg class="cert-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <a class="cert" data-gallery="academy" aria-haspopup="dialog" href="https://academy.claude.com/verify/060e4aa911db0084885bc95d5b61cf64" target="_blank" rel="noopener">
+        <span class="cert-stack" aria-hidden="true">
+          <img src="academy/thumbs/ai-fluency-for-builders.jpg" alt="" loading="lazy">
+          <img src="academy/thumbs/claude-code-101.jpg" alt="" loading="lazy">
+          <img src="academy/thumbs/claude-101.jpg" alt="" loading="lazy">
+        </span>
+        <span class="cert-text">
+          <strong>10 Claude Academy Certificates</strong>
+          <span class="cert-meta">Anthropic · Claude Academy · 2026</span>
+        </span>
+        <svg class="cert-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <button type="button" class="lightbox-close" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="lb-stage">
+          <button type="button" class="lb-nav lb-prev" aria-label="Previous certificate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <img class="lb-img" src="" alt="">
+          <img class="lb-peek" src="" alt="" aria-hidden="true">
+          <p class="sr-only">swipe or use the arrow keys to change certificate</p>
+          <button type="button" class="lb-nav lb-next" aria-label="Next certificate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="lb-bar">
+          <strong id="lb-title"></strong>
+          <span class="lb-count" aria-live="polite"></span>
+          <a class="lightbox-open" href="#" target="_blank" rel="noopener">
+            <span class="lb-verify">verify</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gotcha" id="gotcha" hidden>
+      <div class="gotcha-box" role="dialog" aria-modal="true" aria-labelledby="gotcha-msg">
+        <p id="gotcha-msg">bro really thought 🤣<br>boi get out</p>
+        <div class="gotcha-btns">
+          <button type="button" data-close class="primary">ok</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>handcoded by vihar</footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script>
+    // toast for copy / share feedback
+    const toastEl = document.querySelector('.toast');
+    let toastTimer = 0;
+    const toast = msg => {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    };
+    // clipboard with a fallback for in-app browsers (TikTok, Instagram) that block navigator.clipboard
+    const copy = async text => {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+      return ok;
+    };
+
+    // email: copy instead of mailto (in-app browsers usually have no mail app to hand off to)
+    const emailBtn = document.getElementById('email');
+    const emailLabel = emailBtn.querySelector('span');
+    let emailTimer = 0;
+    emailBtn.addEventListener('click', async () => {
+      const addr = emailBtn.dataset.email;
+      if (await copy(addr)) {
+        emailLabel.textContent = 'copied ' + addr;
+        emailLabel.classList.add('copied');
+        toast('email copied');
+        clearTimeout(emailTimer);
+        emailTimer = setTimeout(() => { emailLabel.textContent = 'Email'; emailLabel.classList.remove('copied'); }, 2200);
+      } else {
+        toast(addr); // copy blocked: at least show the address so it can be typed or long-pressed
+      }
+    });
+
+    // share: native share sheet on phones, copy link elsewhere
+    document.querySelector('.share').addEventListener('click', async () => {
+      const data = { title: 'vihar modugula', url: 'https://bio.vihar.cc/' };
+      if (navigator.share) {
+        try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      toast(await copy(data.url) ? 'link copied' : data.url);
+    });
+
+    // keep Tab inside an open dialog, and stop the page behind it scrolling
+    const trapFocus = (root, e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...root.querySelectorAll('button:not([hidden]), a[href]')].filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+
+    // onlyfans gotcha
+    const gotcha = document.getElementById('gotcha');
+    const ofLink = document.getElementById('of');
+    const closeGotcha = () => {
+      if (gotcha.classList.contains('closing')) return;
+      const done = () => {
+        gotcha.classList.remove('closing');
+        gotcha.hidden = true;
+        document.body.classList.remove('locked');
+        ofLink.focus();
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+      gotcha.classList.add('closing');
+      const onEnd = e => {
+        if (e.target !== gotcha) return;
+        gotcha.removeEventListener('animationend', onEnd);
+        done();
+      };
+      gotcha.addEventListener('animationend', onEnd);
+    };
+    ofLink.addEventListener('click', e => {
+      e.preventDefault();
+      gotcha.hidden = false;
+      document.body.classList.add('locked');
+      gotcha.querySelector('.primary').focus();
+    });
+    gotcha.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeGotcha));
+    gotcha.addEventListener('click', e => { if (e.target === gotcha) closeGotcha(); });
+    addEventListener('keydown', e => {
+      if (gotcha.hidden) return;
+      if (e.key === 'Escape') closeGotcha();
+      trapFocus(gotcha, e);
+    });
+
+    // certificate gallery lightbox
+    const academy = (slug, title, code) => ({
+      src: `academy/${slug}.jpg`,
+      title,
+      url: `https://academy.claude.com/verify/${code}`,
+      verify: 'verify on academy.claude.com'
+    });
+    const galleries = {
+      cs50: [{
+        src: 'cs50x.jpg',
+        title: 'CS50x · Harvard University',
+        url: 'https://cs50.harvard.edu/certificates/a31e207f-d833-40ad-8c29-20985b314d19',
+        verify: 'verify on cs50.harvard.edu'
+      }],
+      academy: [
+        academy('claude-101', 'Claude 101', '060e4aa911db0084885bc95d5b61cf64'),
+        academy('claude-code-101', 'Claude Code 101', '73ff84461abc61ab21ebd4885cbd996d'),
+        academy('claude-code-in-action', 'Claude Code in Action', '74013b040cd1f3812d01f853d8e9bc79'),
+        academy('claude-platform-101', 'Claude Platform 101', '5996b716a0f9fafb14dd4aaf36c59c20'),
+        academy('introduction-to-model-context-protocol', 'Introduction to Model Context Protocol', '78924f803031336c6ce34a833f16594d'),
+        academy('model-context-protocol-advanced-topics', 'Model Context Protocol: Advanced Topics', '6956b26115a672e8c073ddc0264c1b19'),
+        academy('ai-capabilities-and-limitations', 'AI Capabilities and Limitations', '59c78b8007ca96f048ef71613adaf8bc'),
+        academy('ai-fluency-for-builders', 'AI Fluency for Builders', '2621bc0f701028e383563065a484b4f5'),
+        academy('ai-fluency-for-creative-work', 'AI Fluency for Creative Work', '7aac55356f43c3ef2bf5ddc58405d97f'),
+        academy('ai-fluency-for-students', 'AI Fluency for Students', '7d21bed92cd9b38c52f316bed1290891')
+      ]
+    };
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = lightbox.querySelector('.lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbCount = lightbox.querySelector('.lb-count');
+    const lbOpen = lightbox.querySelector('.lightbox-open');
+    const lbVerify = lightbox.querySelector('.lb-verify');
+    const lbPrev = lightbox.querySelector('.lb-prev');
+    const lbNext = lightbox.querySelector('.lb-next');
+    let items = [], index = 0, opener = null;
+
+    const swapAnim = (el, dir) => {
+      el.classList.remove('lb-swap');
+      void el.offsetWidth;
+      el.style.setProperty('--d', dir);
+      el.classList.add('lb-swap');
+    };
+    const show = (i, dir) => {
+      index = (i + items.length) % items.length;
+      const it = items[index];
+      lbImg.src = it.src;
+      lbImg.alt = it.title + ' certificate';
+      lbTitle.textContent = it.title;
+      lbOpen.href = it.url;
+      lbVerify.textContent = it.verify;
+      const multi = items.length > 1;
+      lbPrev.hidden = lbNext.hidden = !multi;
+      lbCount.textContent = multi ? `${index + 1} / ${items.length}` : '';
+      lbImg.classList.remove('from-left', 'from-right');
+      if (dir) { void lbImg.offsetWidth; lbImg.classList.add(dir > 0 ? 'from-right' : 'from-left'); }
+      if (dir) { swapAnim(lbTitle, dir); swapAnim(lbCount, dir); }
+      // preload neighbours
+      if (multi) [index + 1, index - 1].forEach(n => { new Image().src = items[(n + items.length) % items.length].src; });
+    };
+
+    // drop the slide-in class once done so its transform can't fight the swipe's inline transform
+    lbImg.addEventListener('animationend', () => lbImg.classList.remove('from-left', 'from-right'));
+
+    document.querySelectorAll('[data-gallery]').forEach(card => {
+      card.addEventListener('click', e => {
+        e.preventDefault();
+        opener = card;
+        items = galleries[card.dataset.gallery];
+        show(0);
+        lightbox.hidden = false;
+        document.body.classList.add('locked');
+        lightbox.querySelector('.lightbox-close').focus();
+      });
+    });
+    lbPrev.addEventListener('click', () => { if (!busy) show(index - 1, -1); });
+    lbNext.addEventListener('click', () => { if (!busy) show(index + 1, 1); });
+
+    // swipe: current cert follows the finger with the neighbour sliding in beside it; down closes
+    const stage = lightbox.querySelector('.lb-stage');
+    const peek = stage.querySelector('.lb-peek');
+    const GAP = 24;
+    const SETTLE = 'transform .28s cubic-bezier(.2, .8, .3, 1)'; // ease-out: keeps the finger's momentum
+    let drag = null, busy = false;
+    const setX = (el, x) => { el.style.transform = `translate3d(${x}px, 0, 0)`; };
+    const hidePeek = () => { peek.style.visibility = 'hidden'; peek.style.transition = 'none'; peek.style.transform = ''; peek.style.opacity = ''; };
+    const after = (ms, fn) => setTimeout(fn, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms);
+    const startDrag = (extra) => {
+      drag = { dx: 0, dy: 0, axis: null, dir: 0, t: performance.now(), w: stage.offsetWidth + GAP, ...extra };
+      lbImg.style.transition = peek.style.transition = 'none';
+    };
+    // progress 0..1 of a horizontal swipe; the next cert fades + slides in over the current one
+    const PEEK_OFFSET = 90;
+    const applyDrag = () => {
+      if (drag.axis === 'x') {
+        if (items.length < 2) return setX(lbImg, drag.dx * .25);
+        const dir = drag.dx < 0 ? 1 : -1;
+        if (dir !== drag.dir) {
+          drag.dir = dir;
+          peek.src = items[(index + dir + items.length) % items.length].src;
+          peek.style.visibility = 'visible';
+        }
+        const p = Math.min(Math.abs(drag.dx) / (drag.w * .55), 1);
+        setX(lbImg, drag.dx * .6);
+        lbImg.style.opacity = Math.max(0, 1 - p * 1.8); // fade the old one out faster so the two don't muddle
+        setX(peek, dir * PEEK_OFFSET * (1 - p));
+        peek.style.opacity = p;
+      } else if (drag.axis === 'y' && drag.dy > 0) {
+        lbImg.style.transform = `translate3d(0, ${drag.dy}px, 0) scale(${1 - Math.min(drag.dy / 1500, .15)})`;
+        lightbox.style.setProperty('--bg-fade', 1 - Math.min(drag.dy / 400, .7));
+      }
+    };
+    const endDrag = cancel => {
+      if (!drag) return;
+      const { dx, dy, axis, dir, t, w } = drag;
+      drag = null;
+      const fast = performance.now() - t < 250;
+      lbImg.style.transition = peek.style.transition = SETTLE + ', opacity .28s ease';
+      lightbox.style.removeProperty('--bg-fade');
+      if (!cancel && axis === 'x' && items.length > 1 && (Math.abs(dx) > 70 || (fast && Math.abs(dx) > 30))) {
+        busy = true;
+        setX(lbImg, -dir * w * .35);
+        lbImg.style.opacity = 0;
+        setX(peek, 0);
+        peek.style.opacity = 1;
+        // text + counter change right away, animated in the swipe direction
+        const next = (index + dir + items.length) % items.length;
+        lbTitle.textContent = items[next].title;
+        lbCount.textContent = `${next + 1} / ${items.length}`;
+        swapAnim(lbTitle, dir); swapAnim(lbCount, dir);
+        after(280, async () => {
+          // swap the main image to the new cert under the peek, then drop the peek
+          lbImg.style.transition = 'none';
+          lbImg.style.visibility = 'hidden';
+          show(next);
+          lbImg.style.transform = '';
+          lbImg.style.opacity = '';
+          try { await lbImg.decode(); } catch {}
+          lbImg.style.visibility = '';
+          requestAnimationFrame(() => { hidePeek(); busy = false; });
+        });
+      } else if (!cancel && axis === 'y' && (dy > 120 || (fast && dy > 50))) {
+        lbImg.style.transform = '';
+        closeLightbox();
+      } else {
+        lbImg.style.transform = '';
+        lbImg.style.opacity = '';
+        if (dir) {
+          busy = true;
+          setX(peek, dir * PEEK_OFFSET);
+          peek.style.opacity = 0;
+          after(280, () => { hidePeek(); busy = false; });
+        }
+      }
+    };
+
+    // finger / mouse
+    let pid = null;
+    stage.addEventListener('pointerdown', e => {
+      if (busy || drag || e.button > 0 || e.target.closest('button, a')) return;
+      e.preventDefault(); // stop native image drag / text selection with a mouse
+      pid = e.pointerId;
+      stage.setPointerCapture(pid);
+      startDrag({ x: e.clientX, y: e.clientY });
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== pid) return;
+      drag.dx = e.clientX - drag.x;
+      drag.dy = e.clientY - drag.y;
+      if (!drag.axis && Math.hypot(drag.dx, drag.dy) > 8) {
+        drag.axis = Math.abs(drag.dx) > Math.abs(drag.dy) ? 'x' : 'y';
+      }
+      applyDrag();
+    });
+    stage.addEventListener('pointerup', e => { if (e.pointerId === pid) { pid = null; endDrag(false); } });
+    stage.addEventListener('pointercancel', e => { if (e.pointerId === pid) { pid = null; endDrag(true); } });
+    stage.addEventListener('dragstart', e => e.preventDefault());
+
+    // trackpad two-finger swipe (arrives as horizontal wheel events)
+    let wheelEnd = 0, wheelQuietAt = 0;
+    lightbox.addEventListener('wheel', e => {
+      if (lightbox.hidden || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); // also stops the browser's back/forward swipe
+      const now = performance.now();
+      // one gesture = one cert: after a swipe ends, ignore its leftover momentum until events go quiet
+      if (now < wheelQuietAt || busy || pid !== null) { wheelQuietAt = now + 180; return; }
+      if (!drag) startDrag({ axis: 'x', wheel: true });
+      drag.dx -= e.deltaX;
+      applyDrag();
+      clearTimeout(wheelEnd);
+      const finish = () => { if (drag && drag.wheel) { drag.t = 0; endDrag(false); wheelQuietAt = performance.now() + 180; } };
+      if (Math.abs(drag.dx) > Math.min(160, drag.w * .3)) finish();
+      else wheelEnd = setTimeout(finish, 160);
+    }, { passive: false });
+
+    const closeLightbox = () => {
+      if (lightbox.classList.contains('closing')) return;
+      const done = () => {
+        lightbox.classList.remove('closing');
+        lightbox.hidden = true;
+        document.body.classList.remove('locked');
+        if (opener) opener.focus();
+      };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+      lightbox.classList.add('closing');
+      const onEnd = e => {
+        if (e.target !== lightbox) return;
+        lightbox.removeEventListener('animationend', onEnd);
+        done();
+      };
+      lightbox.addEventListener('animationend', onEnd);
+    };
+    lightbox.querySelector('[data-close]').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    addEventListener('keydown', e => {
+      if (lightbox.hidden) return;
+      trapFocus(lightbox, e);
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight' && items.length > 1 && !busy) show(index + 1, 1);
+      else if (e.key === 'ArrowLeft' && items.length > 1 && !busy) show(index - 1, -1);
+    });
+
+  </script>
+</body>
+</html>
