@@ -59,6 +59,8 @@
       }
     }
     * { box-sizing: border-box; margin: 0; }
+    /* no blue/grey flash when tapping on phones; buttons have their own :active feedback */
+    html { -webkit-tap-highlight-color: transparent; }
     body {
       min-height: 100vh;
       background: var(--bg);
@@ -400,7 +402,9 @@
       font: 500 14px Inter, system-ui, sans-serif;
       cursor: pointer;
     }
+    .gotcha-btns button { transition: transform .15s ease, opacity .15s ease; }
     .gotcha-btns button:hover { border-color: var(--muted); }
+    .gotcha-btns button:active { transform: scale(.96); }
     .gotcha-btns .primary { background: var(--text); color: var(--bg); border-color: var(--text); }
     .gotcha-btns .primary:hover { opacity: .85; }
     /* banner share button */
