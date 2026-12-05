@@ -46,8 +46,6 @@
       --line: #e6e0d6;
       --accent: #b5532c;
       --trivo: #3a7d44;
-      --trivo-bg: #e5f0e3;
-      --trivo-text: #2f6a38;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -58,8 +56,6 @@
         --line: #2d2924;
         --accent: #e07a4f;
         --trivo: #89c889;
-        --trivo-bg: #223024;
-        --trivo-text: #9ad29a;
       }
     }
     * { box-sizing: border-box; margin: 0; }
@@ -441,17 +437,15 @@
       animation: rise .6s .12s ease both;
       transition: border-color .2s ease, transform .2s ease;
     }
-    .feature:hover { border-color: var(--trivo); transform: translateY(-2px); }
+    .feature:hover { border-color: var(--muted); transform: translateY(-2px); }
     .feature-icon {
       width: 44px; height: 44px;
       flex-shrink: 0;
       display: grid; place-items: center;
-      border-radius: 12px;
-      background: var(--trivo-bg);
     }
-    .feature-icon svg { width: 26px; height: 26px; }
+    .feature-icon svg { width: 34px; height: 34px; }
     .feature-icon .mark { fill: var(--trivo); }
-    .feature-icon .cut { stroke: var(--trivo-bg); }
+    .feature-icon .cut { stroke: var(--card); }
     .feature-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .feature-top { display: flex; align-items: baseline; gap: 8px; }
     .feature-top strong { font: 500 18px/1.2 Fraunces, Georgia, serif; color: var(--text); }
@@ -459,12 +453,12 @@
       font-size: 11px; font-weight: 500;
       padding: 1px 7px;
       border-radius: 6px;
-      color: var(--trivo-text);
-      background: var(--trivo-bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
     }
     .feature-text > span { font-size: 13px; color: var(--muted); }
     .feature .cert-arrow { color: var(--muted); }
-    .feature:hover .cert-arrow { transform: translate(2px, -2px); color: var(--trivo-text); }
+    .feature:hover .cert-arrow { transform: translate(2px, -2px); }
 
     /* email copy button looks like the other links */
     button.link { width: 100%; font: inherit; font-weight: 500; cursor: pointer; }
@@ -519,6 +513,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         perth, western australia
       </span>
+      <span class="loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        south asian
+      </span>
     </div>
 
     <a class="feature" href="https://trivo.vihar.cc" target="_blank" rel="noopener">
@@ -526,7 +524,7 @@
         <svg viewBox="0 0 100 100"><path class="mark" d="M20 6 H80 a10 10 0 0 1 10 10 V94 L50 76 L10 94 V16 a10 10 0 0 1 10 -10 Z"/><path class="cut" d="M50 50 m0 -4 a4 4 0 0 1 4 4 a8 8 0 0 1 -8 8 a12 12 0 0 1 -12 -12 a16 16 0 0 1 16 -16 a20 20 0 0 1 20 20 a24 24 0 0 1 -24 24" fill="none" stroke-width="10" stroke-linecap="round" transform="translate(13 3) scale(.74)"/></svg>
       </span>
       <span class="feature-text">
-        <span class="feature-top"><strong>trivo</strong><span class="feature-tag">founder</span></span>
+        <span class="feature-top"><strong>trivo</strong><span class="feature-tag">founder &amp; developer</span></span>
         <span>turn what you read into what you remember</span>
       </span>
       <svg class="cert-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
