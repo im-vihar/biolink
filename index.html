@@ -6,7 +6,7 @@
   <title>vihar modugula</title>
   <meta name="description" content="founder @ trivo. perth, western australia. most active on tiktok, dms open.">
   <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://bio.vihar.cc/">
   <!-- link previews (TikTok, iMessage, Discord): image must be a full URL -->
   <meta property="og:type" content="profile">
@@ -49,12 +49,12 @@
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141210;
-        --card: #1d1a17;
-        --text: #f2ede6;
-        --muted: #9a9086;
-        --line: #2d2924;
-        --accent: #e07a4f;
+        --bg: #030303;
+        --card: #0a0a0a;
+        --text: #e0e0e0;
+        --muted: #666666;
+        --line: #1a1a1a;
+        --accent: #ffffff;
         --trivo: #89c889;
       }
     }
@@ -71,7 +71,21 @@
       padding: 24px 16px 40px;
       -webkit-font-smoothing: antialiased;
     }
+    /* snowfall (canvas), behind all page content */
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
     main { width: 100%; max-width: 420px; text-align: center; }
+    /* profile card: banner, photo, name and bio grouped in one panel */
+    .profile-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      overflow: hidden;
+      text-align: left;
+    }
+    .profile-card .banner { border-radius: 0; }
+    .profile-card .head { padding-left: 18px; padding-right: 18px; }
+    .profile-card .about { padding-left: 18px; padding-right: 18px; }
+    .profile-card .bio { padding: 0 18px 18px; }
     .banner {
       height: 170px;
       border-radius: 18px;
@@ -94,18 +108,30 @@
       mix-blend-mode: overlay;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .avatar {
+    .avatar-wrap {
+      position: relative;
       width: 112px; height: 112px;
       flex-shrink: 0;
-      position: relative;
+      animation: pop .7s cubic-bezier(.34,1.56,.64,1) both;
+      transition: transform .3s ease;
+    }
+    .avatar-wrap:hover { transform: scale(1.06) rotate(-3deg); }
+    .avatar {
+      width: 100%; height: 100%;
+      display: block;
       border-radius: 50%;
       object-fit: cover;
       object-position: 30% 35%;
       border: 4px solid var(--bg);
-      animation: pop .7s cubic-bezier(.34,1.56,.64,1) both;
-      transition: transform .3s ease;
     }
-    .avatar:hover { transform: scale(1.06) rotate(-3deg); }
+    .santa-hat {
+      position: absolute;
+      top: -15px; left: 20px;
+      width: 66px; height: auto;
+      transform: rotate(10deg);
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+      pointer-events: none;
+    }
     @keyframes pop { from { opacity: 0; transform: scale(.6); } }
     .nowrap { white-space: nowrap; }
     .tick {
@@ -120,7 +146,7 @@
       text-align: left;
     }
     /* overlap the banner with the photo only, so a wrapped name never slides under it */
-    .head .avatar { margin-top: -56px; }
+    .head .avatar-wrap { margin-top: -56px; }
     @media (max-width: 420px) {
       .head { gap: 12px; padding-left: 12px; }
       h1 { font-size: 23px; }
@@ -142,6 +168,7 @@
       padding: 5px 12px 5px 10px;
       border-radius: 8px;
       border: 1px solid var(--line);
+      background: var(--card);
       color: var(--muted);
       font-size: 13px;
     }
@@ -179,7 +206,7 @@
       content: "";
       position: absolute; top: 0; bottom: 0; left: -60%;
       width: 50%;
-      background: linear-gradient(100deg, transparent, rgba(224, 122, 79, .14), transparent);
+      background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
       transform: skewX(-20deg);
       transition: left .6s ease;
       pointer-events: none;
@@ -188,7 +215,7 @@
     .link:hover {
       transform: translateY(-3px);
       border-color: var(--accent);
-      box-shadow: 0 8px 20px -10px rgba(181, 83, 44, .45);
+      box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent) 45%, transparent);
     }
     .link:active { transform: translateY(0) scale(.98); }
     .link svg { transition: transform .3s cubic-bezier(.34,1.56,.64,1), color .2s; }
@@ -416,14 +443,14 @@
       display: grid; place-items: center;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, .25);
-      background: rgba(20, 18, 16, .45);
+      background: rgba(0, 0, 0, .45);
       backdrop-filter: blur(8px);
       color: #fff;
       cursor: pointer;
       animation: fade .8s .3s ease both;
       transition: transform .2s ease, background .2s ease;
     }
-    .share:hover { transform: scale(1.08); background: rgba(20, 18, 16, .65); }
+    .share:hover { transform: scale(1.08); background: rgba(0, 0, 0, .65); }
     .share:active { transform: scale(.95); }
     .share svg { width: 18px; height: 18px; }
 
@@ -464,6 +491,66 @@
     .feature .cert-arrow { color: var(--muted); }
     .feature:hover .cert-arrow { transform: translate(2px, -2px); }
 
+    /* discord chip: sits in the bio chip row, one quiet line. click copies the username */
+    .discord {
+      display: inline-flex; align-items: center; gap: 7px;
+      max-width: 100%;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font: inherit; font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s ease;
+    }
+    .discord:hover { border-color: var(--muted); }
+    .discord[hidden] { display: none; }
+    /* chip fades/slides in on appear and back out before being hidden on disappear */
+    .discord.entering { animation: chip-in .28s cubic-bezier(.2, .8, .3, 1) both; }
+    .discord.leaving { animation: chip-out .22s ease-in both; }
+    @keyframes chip-in { from { opacity: 0; transform: translateY(4px) scale(.96); } }
+    @keyframes chip-out { to { opacity: 0; transform: translateY(3px) scale(.97); } }
+    .discord-art-wrap { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
+    /* two stacked layers so cover changes can crossfade instead of flashing */
+    .discord-art {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; display: block;
+      border-radius: 50%; object-fit: cover;
+      background: var(--line);
+      transition: opacity .25s ease;
+    }
+    #discord-art-back { z-index: 1; }
+    #discord-art { z-index: 2; }
+    .discord-art[data-kind="game"], .discord-art[data-kind="custom"] { border-radius: 6px; }
+    .discord-art.spinning { animation: disc-spin 14s linear infinite; }
+    @keyframes disc-spin { to { transform: rotate(360deg); } }
+    .discord-art-hole {
+      position: absolute; left: 50%; top: 50%; z-index: 3;
+      width: 5px; height: 5px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg); border: 1px solid rgba(0, 0, 0, .35);
+      pointer-events: none;
+    }
+    .discord-fallback {
+      width: 22px; height: 22px;
+      display: grid; place-items: center;
+      color: var(--muted);
+    }
+    .discord-fallback svg { width: 15px; height: 15px; }
+    .discord-art[hidden], .discord-art-hole[hidden], .discord-fallback[hidden] { display: none; }
+    .discord-text { display: flex; align-items: baseline; gap: 5px; min-width: 0; overflow: hidden; transition: opacity .12s ease, transform .12s ease; }
+    /* content changes while visible: fade/slide out, swap, fade/slide back in */
+    .discord-text.is-swapping { opacity: 0; transform: translateY(2px); }
+    .discord-text.is-in { animation: disc-text-in .2s ease both; }
+    @keyframes disc-text-in { from { opacity: 0; transform: translateY(-2px); } }
+    .discord-label { flex-shrink: 0; color: var(--muted); white-space: nowrap; }
+    .discord-and { flex-shrink: 0; color: var(--muted); }
+    .discord-title { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .discord-sub { color: var(--muted); min-width: 0; flex-shrink: 10; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .discord-sub:empty { display: none; }
+
     /* email copy button looks like the other links */
     button.link { width: 100%; font: inherit; font-weight: 500; cursor: pointer; }
     .link .copied { color: var(--accent); }
@@ -500,7 +587,9 @@
   </style>
 </head>
 <body>
+  <canvas id="snow" aria-hidden="true"></canvas>
   <main>
+    <section class="profile-card">
     <div class="top">
       <div class="banner" aria-hidden="true"></div>
       <button type="button" class="share" aria-label="Share this page">
@@ -508,7 +597,10 @@
       </button>
     </div>
     <div class="head">
-      <img class="avatar" src="me.jpg" alt="photo of vihar modugula" width="112" height="112">
+      <span class="avatar-wrap">
+        <img class="avatar" src="me.jpg" alt="photo of vihar modugula" width="112" height="112">
+        <svg class="santa-hat" viewBox="0 0 120 84" aria-hidden="true"><path fill="#d43a2f" d="M6 66C26 28 52 8 80 8c14 0 22 8 20 20-2 12-12 16-20 14 8 8 12 16 14 24Z"/><circle cx="100" cy="30" r="11" fill="#fff"/><rect x="2" y="62" width="96" height="18" rx="9" fill="#fff"/></svg>
+      </span>
       <h1>vihar <span class="nowrap">modugula<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></span></h1>
     </div>
     <p class="about">hi. im active on tiktok, dms are open. i also really like computers</p>
@@ -521,7 +613,19 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         south asian
       </span>
+      <button type="button" class="discord" id="discord-card" aria-label="Copy Discord username netdump_" hidden>
+        <span class="discord-art-wrap" aria-hidden="true">
+          <img class="discord-art" id="discord-art-back" data-kind="status" alt="" hidden>
+          <img class="discord-art" id="discord-art" data-kind="status" alt="" hidden>
+          <span class="discord-art-hole" id="discord-art-hole" hidden></span>
+          <span class="discord-fallback" id="discord-fallback">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </span>
+        </span>
+        <span class="discord-text" id="discord-text"></span>
+      </button>
     </div>
+    </section>
 
     <a class="feature" href="https://trivo.vihar.cc" target="_blank" rel="noopener">
       <span class="feature-icon" aria-hidden="true">
@@ -685,6 +789,294 @@
       }
       toast(await copy(data.url) ? 'link copied' : data.url);
     });
+
+    // discord presence via lanyard: websocket for instant updates, REST polling as fallback.
+    // connecting needs lanyard to be enabled for the account (lanyard.rest), otherwise this
+    // just stays on the placeholder above and the copy button still works with the last known name.
+    const discordCard = document.getElementById('discord-card');
+    if (discordCard) {
+      const DISCORD_ID = '1486719482079744021';
+      const discText = discordCard.querySelector('#discord-text');
+      const discArtFront = discordCard.querySelector('#discord-art');
+      const discArtBack = discordCard.querySelector('#discord-art-back');
+      const discHole = discordCard.querySelector('#discord-art-hole');
+      const discFallback = discordCard.querySelector('#discord-fallback');
+      const VERB = { 0: 'playing', 1: 'streaming', 2: 'listening to', 3: 'watching', 5: 'competing in' };
+      let discUsername = 'netdump_';
+      let discShown = false, discAnimTimer = 0;
+      let discSig = '', discTextTimer = 0, discTextToken = 0, discCoverTimer = 0, discCoverToken = 0;
+      let discTopArt = discArtFront, discCoverKey = '';
+
+      const assetArt = act => {
+        const img = act && act.assets && act.assets.large_image;
+        if (!img) return '';
+        if (img.startsWith('mp:')) return `https://media.discordapp.net/${img.slice(3)}?width=128&height=128`;
+        if (img.startsWith('http')) return img;
+        return act.application_id && !img.includes(':') ? `https://cdn.discordapp.com/app-assets/${act.application_id}/${img}.png?size=128` : '';
+      };
+      // every listening/playing activity at once, e.g. a game plus a song.
+      // rendered joined with "and" ("playing X and listening to Y"); the music
+      // segment goes last in the text but wins the cover slot (spinning)
+      const discSegments = data => {
+        const segs = [];
+        let music = null;
+        if (data.listening_to_spotify && data.spotify) {
+          music = { kind: 'spotify', verb: VERB[2], title: data.spotify.song || '', sub: data.spotify.artist || '', by: true, art: data.spotify.album_art_url || '', spin: true };
+        }
+        (data.activities || []).filter(a => a.type !== 4).forEach(act => {
+          if (act.type === 2) {
+            if (music) return; // spotify proper already covers this
+            // music rich presence that isn't spotify proper: details is the track, name/state the artist
+            const state = (act.state || '').replace(/\s*\((paused|playing)\)$/i, '');
+            const sub = [act.name, state].filter((v, i, arr) => v && arr.indexOf(v) === i && v !== act.details).join(' · ');
+            music = { kind: 'listening', verb: VERB[2], title: act.details || act.name || '', sub, by: true, art: assetArt(act), spin: true };
+          } else {
+            const sub = [act.details, act.state].filter((v, i, arr) => v && arr.indexOf(v) === i).join(' · ');
+            segs.push({ kind: 'game', verb: VERB[act.type] || 'using', title: act.name || '', sub, art: assetArt(act), spin: false });
+          }
+        });
+        if (music) segs.push(music);
+        return segs.filter(s => s.title);
+      };
+
+      const discSpan = (cls, text) => {
+        const s = document.createElement('span');
+        s.className = cls;
+        s.textContent = text;
+        return s;
+      };
+      const renderDiscordText = segs => {
+        discText.textContent = '';
+        segs.forEach((seg, i) => {
+          if (i) discText.append(discSpan('discord-and', 'and'));
+          discText.append(discSpan('discord-label', seg.verb));
+          discText.append(discSpan('discord-title', seg.title));
+          if (seg.sub && segs.length === 1) {
+            if (seg.by) discText.append(discSpan('discord-sub', 'by'));
+            discText.append(discSpan('discord-sub', seg.sub));
+          }
+        });
+      };
+
+      // text swaps while the chip stays visible (song/game changed, an activity
+      // joined or left): fade out, swap the words while invisible, fade back in.
+      // rapid successive updates collapse into the latest one via the token
+      const swapDiscordText = (segs, animate) => {
+        if (!animate) { discText.classList.remove('is-swapping', 'is-in'); renderDiscordText(segs); return; }
+        const token = ++discTextToken;
+        clearTimeout(discTextTimer);
+        discText.classList.remove('is-in');
+        discText.classList.add('is-swapping');
+        discTextTimer = setTimeout(() => {
+          if (token !== discTextToken) return;
+          renderDiscordText(segs);
+          discText.classList.remove('is-swapping');
+          discText.classList.add('is-in');
+          discTextTimer = setTimeout(() => discText.classList.remove('is-in'), 210);
+        }, 125);
+      };
+
+      // cover crossfade between the two stacked layers: the incoming art fades
+      // in over the outgoing one (once loaded), so a new song or a music<->game
+      // switch blends instead of flashing a blank frame. the spin follows the art
+      const discOtherArt = el => (el === discArtFront ? discArtBack : discArtFront);
+      const applyCoverArt = (el, cover) => {
+        if (el.src !== cover.art) el.src = cover.art;
+        el.hidden = false;
+        el.dataset.kind = cover.kind;
+        el.classList.toggle('spinning', !!cover.spin);
+        discCoverKey = [cover.kind, cover.art, cover.spin].join('|');
+      };
+      const clearCover = () => {
+        [discArtFront, discArtBack].forEach(el => {
+          el.hidden = true;
+          el.removeAttribute('src');
+          el.classList.remove('spinning');
+          el.style.opacity = '';
+          el.style.zIndex = '';
+        });
+        discHole.hidden = true;
+        discFallback.hidden = false;
+        discTopArt = discArtFront;
+        discCoverKey = '';
+      };
+      const setCover = (cover, animate) => {
+        if (!cover) { clearCover(); return; }
+        discFallback.hidden = true;
+        // same art as already showing (e.g. game stopped, song continues):
+        // keep the spinning layer as-is instead of crossfading it into itself
+        if (!discTopArt.hidden && discCoverKey === [cover.kind, cover.art, cover.spin].join('|')) {
+          discHole.hidden = !cover.spin;
+          return;
+        }
+        if (!animate || discTopArt.hidden) {
+          discOtherArt(discTopArt).hidden = true;
+          discOtherArt(discTopArt).classList.remove('spinning');
+          applyCoverArt(discTopArt, cover);
+          discTopArt.style.opacity = '';
+          discTopArt.style.zIndex = '';
+          discHole.hidden = !cover.spin;
+          return;
+        }
+        const fromEl = discTopArt, toEl = discOtherArt(fromEl);
+        const token = ++discCoverToken;
+        clearTimeout(discCoverTimer);
+        applyCoverArt(toEl, cover);
+        toEl.style.zIndex = '3';
+        toEl.style.opacity = '0';
+        discHole.hidden = !cover.spin;
+        discTopArt = toEl;
+        const reveal = () => {
+          if (token !== discCoverToken) return;
+          void toEl.offsetWidth;
+          toEl.style.opacity = '';
+          discCoverTimer = setTimeout(() => {
+            if (token !== discCoverToken) return;
+            fromEl.hidden = true;
+            fromEl.classList.remove('spinning');
+            fromEl.style.opacity = '';
+            fromEl.style.zIndex = '';
+          }, 260);
+        };
+        if (toEl.complete && toEl.naturalWidth) reveal();
+        else toEl.onload = reveal;
+      };
+
+      // chip animates in when the first activity appears, back out when the last one ends.
+      // the bio row's height animates with it, so what follows slides instead of snapping
+      const discBio = discordCard.parentElement;
+      const discReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clearBioCollapse = () => { discBio.style.transition = ''; discBio.style.height = ''; discBio.style.overflow = ''; };
+      const bioHeightWithoutChip = () => { // measured synchronously, so nothing paints in between
+        discordCard.style.display = 'none';
+        const h = discBio.offsetHeight;
+        discordCard.style.display = '';
+        return h;
+      };
+      const showDiscordChip = () => {
+        clearTimeout(discAnimTimer);
+        discordCard.classList.remove('leaving');
+        clearBioCollapse();
+        if (discordCard.hidden) {
+          const fromH = discBio.offsetHeight; // chip still hidden here
+          discordCard.hidden = false;
+          const toH = discBio.offsetHeight;
+          if (!discReduced() && toH !== fromH) {
+            discBio.style.height = fromH + 'px';
+            discBio.style.overflow = 'hidden';
+            void discBio.offsetWidth;
+            discBio.style.transition = 'height .28s ease';
+            discBio.style.height = toH + 'px';
+          }
+          void discordCard.offsetWidth; // restart the entering animation from a clean state
+          discordCard.classList.add('entering');
+          discAnimTimer = setTimeout(() => { discordCard.classList.remove('entering'); clearBioCollapse(); }, 300);
+        }
+        discShown = true;
+      };
+      const hideDiscordChip = () => {
+        if (!discShown) return;
+        discShown = false;
+        clearTimeout(discAnimTimer);
+        discordCard.classList.remove('entering');
+        if (discReduced()) { discordCard.hidden = true; clearBioCollapse(); return; }
+        const fromH = discBio.offsetHeight;
+        const toH = bioHeightWithoutChip();
+        discordCard.classList.add('leaving');
+        if (toH !== fromH) {
+          discBio.style.height = fromH + 'px';
+          discBio.style.overflow = 'hidden';
+          void discBio.offsetWidth;
+          discBio.style.transition = 'height .22s ease';
+          discBio.style.height = toH + 'px';
+        }
+        discAnimTimer = setTimeout(() => { discordCard.hidden = true; discordCard.classList.remove('leaving'); clearBioCollapse(); }, 230);
+      };
+
+      const renderDiscord = data => {
+        if (!data) return;
+        const user = data.discord_user || {};
+        if (user.username) {
+          discUsername = user.username;
+          discordCard.setAttribute('aria-label', `Copy Discord username ${discUsername}`);
+        }
+        const segs = discSegments(data);
+        const cover = segs.find(s => s.spin && s.art) || segs.find(s => s.art) || null;
+        // identical presence updates (lanyard resends often) must not restart
+        // any animation or rebuild the text: compare a signature of everything shown
+        const sig = segs.map(s => [s.kind, s.verb, s.title, s.sub, s.art, s.spin].join('|')).join(';;')
+          + '||' + (cover ? [cover.kind, cover.art, cover.spin].join('|') : '');
+        if (sig === discSig) return;
+        discSig = sig;
+        // only show the chip while listening to or playing something
+        if (!segs.length) {
+          ++discTextToken;
+          clearTimeout(discTextTimer);
+          discText.classList.remove('is-swapping', 'is-in');
+          hideDiscordChip();
+          return;
+        }
+        // already-visible chip with new content (song changed, game joined/left,
+        // cover switched): animate the swap. freshV/restored chip: set directly
+        // and let the chip enter animation carry it
+        const animate = discShown && !discordCard.hidden && !discordCard.classList.contains('leaving') && !discReduced();
+        swapDiscordText(segs, animate);
+        setCover(cover, animate);
+        showDiscordChip();
+      };
+
+      discordCard.addEventListener('click', async () => {
+        toast(await copy(discUsername) ? 'discord username copied' : discUsername);
+      });
+      [discArtFront, discArtBack].forEach(el => el.addEventListener('error', () => { if (el === discTopArt) clearCover(); }));
+
+      const fetchDiscord = async () => {
+        try {
+          const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+          if (!res.ok) return;
+          const json = await res.json();
+          if (json.success) renderDiscord(json.data);
+        } catch {}
+      };
+
+      let discWs = null, discHeartbeat = 0, discPoll = 0, discRetry = 0, discBackoff = 5000;
+      const stopDiscPoll = () => { clearInterval(discPoll); discPoll = 0; };
+      const startDiscPoll = () => {
+        if (discPoll) return;
+        fetchDiscord();
+        discPoll = setInterval(fetchDiscord, 30000);
+      };
+      const connectDiscord = () => {
+        try { discWs = new WebSocket('wss://api.lanyard.rest/socket'); } catch { startDiscPoll(); return; }
+        discWs.onopen = () => {
+          discBackoff = 5000;
+          stopDiscPoll();
+          discWs.send(JSON.stringify({ op: 2, d: { subscribe_to_ids: [DISCORD_ID] } }));
+        };
+        discWs.onmessage = e => {
+          let msg;
+          try { msg = JSON.parse(e.data); } catch { return; }
+          if (msg.op === 1) { // hello: heartbeat at the server's interval
+            clearInterval(discHeartbeat);
+            discHeartbeat = setInterval(() => { if (discWs && discWs.readyState === 1) discWs.send(JSON.stringify({ op: 3 })); }, msg.d.heartbeat_interval || 30000);
+          } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+            renderDiscord(msg.d[DISCORD_ID] || msg.d);
+          }
+        };
+        discWs.onerror = () => { try { discWs.close(); } catch {} };
+        discWs.onclose = () => {
+          clearInterval(discHeartbeat); discHeartbeat = 0;
+          discWs = null;
+          startDiscPoll();
+          clearTimeout(discRetry);
+          discRetry = setTimeout(connectDiscord, discBackoff);
+          discBackoff = Math.min(discBackoff * 2, 60000);
+        };
+      };
+
+      fetchDiscord();
+      connectDiscord();
+    }
 
     // keep Tab inside an open dialog, and stop the page behind it scrolling
     const trapFocus = (root, e) => {
@@ -952,6 +1344,53 @@
       else if (e.key === 'ArrowRight' && items.length > 1 && !busy) show(index + 1, 1);
       else if (e.key === 'ArrowLeft' && items.length > 1 && !busy) show(index - 1, -1);
     });
+
+    // snowfall: a few dozen flakes drifting down behind the page content.
+    // skipped entirely for reduced motion (and rAF pauses itself in hidden tabs)
+    const snowCanvas = document.getElementById('snow');
+    if (snowCanvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const sctx = snowCanvas.getContext('2d');
+      const DPR = Math.min(devicePixelRatio || 1, 2);
+      let flakes = [], snowW = 0, snowH = 0;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const seedFlakes = anywhere => {
+        const n = Math.min(90, Math.max(30, Math.round(innerWidth / 14)));
+        flakes = Array.from({ length: n }, () => ({
+          x: rnd(0, snowW), y: anywhere ? rnd(0, snowH) : rnd(-snowH, 0),
+          r: rnd(.8, 2.4), speed: rnd(18, 55), sway: rnd(8, 24), phase: rnd(0, Math.PI * 2), alpha: rnd(.35, .9)
+        }));
+      };
+      const sizeSnow = () => {
+        snowW = innerWidth; snowH = innerHeight;
+        snowCanvas.width = snowW * DPR; snowCanvas.height = snowH * DPR; // resets context state, so re-apply below
+        sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        sctx.fillStyle = '#fff';
+        if (!flakes.length) seedFlakes(true);
+      };
+      let snowLast = 0;
+      const drawSnow = t => {
+        const dt = Math.min(.05, (t - snowLast) / 1000 || 0);
+        snowLast = t;
+        sctx.clearRect(0, 0, snowW, snowH);
+        sctx.fillStyle = '#fff';
+        for (const f of flakes) {
+          f.y += f.speed * dt;
+          f.x += Math.sin(t / 1600 + f.phase) * f.sway * dt;
+          if (f.y > snowH + 4) { f.y = -4; f.x = rnd(0, snowW); }
+          if (f.x > snowW + 4) f.x = -4; else if (f.x < -4) f.x = snowW + 4;
+          sctx.globalAlpha = f.alpha;
+          sctx.beginPath();
+          sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sctx.fill();
+        }
+        sctx.globalAlpha = 1;
+        requestAnimationFrame(drawSnow);
+      };
+      sctx.fillStyle = '#fff';
+      sizeSnow();
+      addEventListener('resize', sizeSnow);
+      requestAnimationFrame(drawSnow);
+    }
 
   </script>
 </body>
